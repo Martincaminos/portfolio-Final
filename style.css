@@ -1,0 +1,999 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* VARIABLES */
+:root {
+  --background: #050505;
+  --secondary: #101010;
+  --accent: #d1d5db;
+  --text: #f5f5f5;
+  --muted: #888;
+}
+
+/* HTML */
+html {
+  scroll-behavior: smooth;
+}
+
+/* BODY */
+body {
+  font-family: "Poppins", sans-serif;
+  background: radial-gradient(circle at top, #1a1a1a, #050505 60%);
+  color: var(--text);
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* =========================
+   NAVBAR (SIN CAMBIOS DE DISEÑO)
+========================= */
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 10%;
+  position: fixed;
+  width: 100%;
+  background: rgba(10, 10, 10, 0.7);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  z-index: 1000;
+  transition: 0.4s;
+}
+
+.navbar.scrolled {
+  background: rgba(10, 10, 10, 0.95);
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+.logo {
+  font-size: 28px;
+  color: var(--accent);
+  letter-spacing: 2px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--text);
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.nav-links a:hover {
+  color: white;
+}
+
+/* =========================
+   HERO (IGUAL)
+========================= */
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 120px 10% 0;
+  gap: 40px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 50%;
+  filter: blur(140px);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: -1;
+}
+
+/* HERO MOUSE GLOW */
+
+.hero {
+  position: relative;
+
+  overflow: hidden;
+}
+
+/* HERO MOUSE GLOW */
+
+.hero::after {
+  content: "";
+
+  position: absolute;
+
+  width: 900px;
+  height: 900px;
+
+  background: radial-gradient(
+    circle,
+    rgba(120, 180, 255, 0.05) 0%,
+    rgba(120, 180, 255, 0.025) 20%,
+    transparent 65%
+  );
+
+  left: var(--mouse-x, 50%);
+  top: var(--mouse-y, 50%);
+
+  transform: translate(-50%, -50%);
+
+  pointer-events: none;
+
+  opacity: 0;
+
+  transition:
+    opacity 0.4s ease,
+    left 0.15s ease-out,
+    top 0.15s ease-out;
+
+  z-index: -1;
+
+  filter: blur(60px);
+}
+
+.hero:hover::after {
+  opacity: 1;
+}
+
+.hero-text h1 {
+  font-size: 72px;
+  line-height: 1.1;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  margin-bottom: 20px;
+}
+
+.typing-text {
+  color: var(--accent);
+  font-size: 28px;
+  margin-bottom: 25px;
+  min-height: 40px;
+}
+
+.hero-text p {
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1.8;
+  margin-bottom: 30px;
+  max-width: 500px;
+}
+
+/* BUTTON */
+button {
+  padding: 15px 35px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: white;
+  border-radius: 6px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: 0.4s;
+}
+
+button:hover {
+  background: white;
+  color: black;
+  transform: translateY(-5px);
+}
+
+/* =========================
+   SECTIONS (IGUAL)
+========================= */
+
+section {
+  padding: 80px 10%;
+  position: relative;
+}
+
+section h2 {
+  font-size: 42px;
+  margin-bottom: 30px;
+  color: white;
+  letter-spacing: 2px;
+}
+
+.about p,
+.contact p {
+  color: var(--muted);
+  line-height: 1.8;
+  max-width: 700px;
+}
+
+/* =========================
+   CARDS (TU DISEÑO ORIGINAL)
+========================= */
+
+.skills-container,
+.projects-container {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-top: 40px;
+}
+
+.skill-card,
+.project-card {
+  background: rgba(15, 15, 15, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 20px;
+  border-radius: 12px;
+  width: 200px;
+  transition: 0.4s;
+  box-shadow:
+    0 0 20px rgba(0, 0, 0, 0.5),
+    inset 0 0 20px rgba(255, 255, 255, 0.01);
+}
+
+.skill-card:hover,
+.project-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow:
+    0 0 30px rgba(255, 255, 255, 0.08),
+    inset 0 0 20px rgba(255, 255, 255, 0.02);
+}
+
+/* CV */
+.cv-card {
+  text-decoration: none;
+  color: var(--text);
+  background: rgba(18, 18, 18, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 30px;
+  border-radius: 14px;
+  width: 260px;
+  transition: 0.4s;
+  box-shadow:
+    0 0 20px rgba(0, 0, 0, 0.6),
+    inset 0 0 20px rgba(255, 255, 255, 0.02);
+  animation: float 5s ease-in-out infinite;
+}
+
+.cv-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* FLOAT */
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+/* =========================
+   REVEAL
+========================= */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(80px);
+  transition: 1s ease;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+  text-align: center;
+  padding: 40px;
+  margin-top: 100px;
+  background: #080808;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  color: #666;
+}
+
+/* =========================
+   LIGHTNING SYSTEM (FIX REAL)
+========================= */
+
+.lightning {
+  position: fixed;
+  inset: 0;
+  background: white;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.lightning.flash {
+  animation: lightningFlash 0.5s ease;
+}
+
+@keyframes lightningFlash {
+  0% {
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.15;
+  }
+  20% {
+    opacity: 0.03;
+  }
+  30% {
+    opacity: 0.22;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.lightning-svg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* 🔥 FIX DEFINITIVO DEL RAYO */
+.lightning-path {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.95);
+  stroke-width: 3;
+  stroke-linecap: round;
+
+  opacity: 1; /* 🔥 IMPORTANTE: SIEMPRE VISIBLE */
+
+  filter: drop-shadow(0 0 6px white) drop-shadow(0 0 12px white)
+    drop-shadow(0 0 25px rgba(255, 255, 255, 0.8));
+}
+
+.lightning-path.active {
+  animation: lightningStrike 0.45s ease forwards;
+}
+
+@keyframes lightningStrike {
+  0% {
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  20% {
+    opacity: 0.4;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* =========================
+   SPARKS (SIN TOCAR)
+========================= */
+
+.spark {
+  position: fixed;
+  width: 4px;
+  height: 18px;
+  pointer-events: none;
+  background: linear-gradient(to bottom, white, rgba(120, 180, 255, 0));
+  border-radius: 10px;
+  z-index: 9999;
+  animation: sparkFade 0.4s linear forwards;
+}
+
+@keyframes sparkFade {
+  0% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleY(0);
+  }
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 768px) {
+  .hero {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .hero-text h1 {
+    font-size: 42px;
+  }
+
+  .typing-text {
+    font-size: 22px;
+  }
+
+  .nav-links {
+    gap: 15px;
+    font-size: 14px;
+  }
+}
+lightning-active .skill-card,
+.lightning-active .project-card,
+.lightning-active .cv-card {
+  border-color: rgba(120, 180, 255, 0.45) !important;
+
+  background: linear-gradient(
+    145deg,
+    rgba(20, 20, 20, 0.98),
+    rgba(8, 8, 8, 0.98)
+  ) !important;
+
+  box-shadow:
+    0 0 20px rgba(80, 140, 255, 0.35),
+    0 0 45px rgba(120, 80, 255, 0.2),
+    0 0 80px rgba(0, 180, 255, 0.12),
+    inset 0 0 25px rgba(255, 255, 255, 0.03) !important;
+
+  transform: translateY(-4px);
+  transition: 0.3s ease;
+}
+.lightning-active .skills .skill-card {
+  border-color: rgba(120, 180, 255, 0.5) !important;
+
+  background: linear-gradient(
+    145deg,
+    rgba(20, 20, 20, 0.98),
+    rgba(8, 8, 8, 0.98)
+  ) !important;
+
+  box-shadow:
+    0 0 25px rgba(80, 140, 255, 0.35),
+    0 0 60px rgba(120, 80, 255, 0.2),
+    inset 0 0 25px rgba(255, 255, 255, 0.03) !important;
+
+  transform: translateY(-4px);
+}
+
+.lightning-active section {
+  background: linear-gradient(
+    145deg,
+    rgba(20, 25, 40, 0.25),
+    rgba(10, 10, 20, 0.15)
+  ) !important;
+
+  border: 1px solid rgba(120, 180, 255, 0.12) !important;
+
+  box-shadow:
+    0 0 25px rgba(80, 140, 255, 0.12),
+    0 0 60px rgba(120, 80, 255, 0.08),
+    inset 0 0 30px rgba(255, 255, 255, 0.02);
+
+  transform: translateY(-2px);
+  transition: 0.4s ease;
+}
+.lightning-active .typing-text {
+  text-shadow:
+    0 0 8px rgba(120, 180, 255, 0.8),
+    0 0 18px rgba(120, 180, 255, 0.6),
+    0 0 35px rgba(255, 255, 255, 0.25);
+
+  color: #ffffff !important;
+  transition: 0.3s ease;
+}
+
+.lightning-active .hero-text h1 {
+  color: #ffffff;
+  text-shadow:
+    0 0 10px rgba(120, 180, 255, 0.8),
+    0 0 25px rgba(120, 180, 255, 0.5),
+    0 0 45px rgba(255, 255, 255, 0.25);
+
+  transition: 0.3s ease;
+}
+section {
+  transition:
+    transform 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+section:hover {
+  transform: translateY(-3px);
+}
+
+.hero-text {
+  animation: breathe 6s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+.lightning-active section h2 {
+  color: #ffffff;
+  text-shadow:
+    0 0 10px rgba(120, 180, 255, 0.8),
+    0 0 25px rgba(120, 180, 255, 0.5),
+    0 0 45px rgba(255, 255, 255, 0.25);
+  letter-spacing: 2.5px;
+
+  transition: 0.3s ease;
+  transform: translateY(-2px);
+}
+
+.lightning-active h2 {
+  color: #ffffff !important;
+
+  text-shadow:
+    0 0 10px rgba(120, 180, 255, 0.85),
+    0 0 25px rgba(120, 180, 255, 0.55),
+    0 0 45px rgba(255, 255, 255, 0.25);
+
+  transition: 0.3s ease;
+  transform: translateY(-2px);
+}
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(
+    circle at 50% 30%,
+    rgba(120, 180, 255, 0.03),
+    transparent 60%
+  );
+  pointer-events: none;
+  animation: ambientGlow 8s ease-in-out infinite;
+}
+
+@keyframes ambientGlow {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+.lightning.flash ~ main,
+.lightning.flash ~ header {
+  animation: shake 0.3s ease;
+}
+
+@keyframes shake {
+  0% {
+    transform: translate(0);
+  }
+  25% {
+    transform: translate(2px, -2px);
+  }
+  50% {
+    transform: translate(-2px, 2px);
+  }
+  75% {
+    transform: translate(2px, 2px);
+  }
+  100% {
+    transform: translate(0);
+  }
+}
+
+/* NOTIFICACION DE RAYO */
+#lightning-message {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(20, 20, 30, 0.9);
+  color: #78b4ff;
+  padding: 12px 25px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  box-shadow: 0 0 15px rgba(120, 180, 255, 0.5);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 9999;
+  transition:
+    opacity 0.4s,
+    transform 0.4s;
+}
+
+#lightning-message.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* =========================
+   SECTION INTERACTION
+========================= */
+
+section {
+  position: relative;
+  overflow: hidden;
+}
+
+section::before {
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  background: radial-gradient(
+    circle at var(--x) var(--y),
+    rgba(120, 180, 255, 0.12),
+    transparent 40%
+  );
+
+  opacity: 0;
+
+  transition: opacity 0.3s ease;
+
+  pointer-events: none;
+}
+
+section:hover::before {
+  opacity: 1;
+}
+
+/* TITULOS VIVOS */
+
+section h2 {
+  transition:
+    text-shadow 0.3s ease,
+    transform 0.3s ease;
+}
+
+section:hover h2 {
+  text-shadow:
+    0 0 10px rgba(120, 180, 255, 0.7),
+    0 0 20px rgba(255, 255, 255, 0.3);
+
+  transform: translateY(-2px);
+}
+
+/* =========================
+   SMART CARD HOVER
+========================= */
+
+.skill-card,
+.project-card,
+.cv-card {
+  transform-style: preserve-3d;
+
+  will-change: transform;
+
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.3s ease;
+}
+
+/* =========================
+   LIVE PROJECTS
+========================= */
+
+.project-card {
+  position: relative;
+
+  overflow: hidden;
+}
+
+.project-card::before {
+  content: "";
+
+  position: absolute;
+
+  top: -100%;
+  left: -100%;
+
+  width: 250%;
+  height: 250%;
+
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(120, 180, 255, 0.12),
+    transparent
+  );
+
+  transform: rotate(25deg);
+
+  transition: 0.8s;
+}
+
+.project-card:hover::before {
+  top: -40%;
+  left: -40%;
+}
+
+.project-card:hover h3 {
+  color: #9fd0ff;
+
+  text-shadow: 0 0 10px rgba(120, 180, 255, 0.8);
+}
+
+/* =========================
+   LIVE SKILL CARDS
+========================= */
+
+.skill-card {
+  position: relative;
+
+  overflow: hidden;
+
+  animation: liveCard 4s ease-in-out infinite;
+
+  transform-style: preserve-3d;
+}
+
+/* BRILLO INTERNO */
+
+.skill-card::before {
+  content: "";
+
+  position: absolute;
+
+  inset: -2px;
+
+  background: linear-gradient(
+    130deg,
+    transparent,
+    rgba(120, 180, 255, 0.08),
+    transparent
+  );
+
+  transform: translateX(-100%);
+
+  animation: scanLight 4s linear infinite;
+
+  pointer-events: none;
+}
+
+/* PULSO ELECTRICO */
+
+.skill-card::after {
+  content: "";
+
+  position: absolute;
+
+  width: 180px;
+  height: 180px;
+
+  background: radial-gradient(
+    circle,
+    rgba(120, 180, 255, 0.12),
+    transparent 70%
+  );
+
+  top: var(--y, 50%);
+  left: var(--x, 50%);
+
+  transform: translate(-50%, -50%);
+
+  opacity: 0;
+
+  transition: opacity 0.3s ease;
+
+  pointer-events: none;
+}
+
+.skill-card:hover::after {
+  opacity: 1;
+}
+
+/* MOVIMIENTO VIVO */
+
+@keyframes liveCard {
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-4px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+/* ESCANEO DE LUZ */
+
+@keyframes scanLight {
+  0% {
+    transform: translateX(-120%);
+  }
+
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+/* =========================
+   ELECTRIC SCROLLBAR
+========================= */
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, #5da9ff, #9f7bff);
+
+  border-radius: 10px;
+
+  box-shadow: 0 0 10px rgba(120, 180, 255, 0.6);
+}
+
+/* =========================
+   INTRO SCREEN
+========================= */
+
+.intro-screen {
+  position: fixed;
+
+  inset: 0;
+
+  background: #050505;
+
+  display: flex;
+
+  justify-content: center;
+  align-items: center;
+
+  z-index: 99999;
+
+  cursor: pointer;
+
+  transition: opacity 1s ease;
+}
+
+.intro-screen h1 {
+  color: white;
+
+  font-size: 42px;
+
+  letter-spacing: 8px;
+
+  text-shadow: 0 0 20px rgba(120, 180, 255, 0.5);
+
+  animation: introPulse 2s infinite;
+}
+
+@keyframes introPulse {
+  0% {
+    opacity: 0.6;
+  }
+
+  50% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0.6;
+  }
+}
+
+.intro-screen.hide {
+  opacity: 0;
+
+  pointer-events: none;
+}
+
+#btn-projects:hover {
+  background: rgba(120, 180, 255, 0.15);
+  color: var(--accent);
+}
+
+.contact-btn {
+  display: inline-block;
+  padding: 12px 18px;
+  margin: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+.contact-btn:hover {
+  background: white;
+  color: black;
+  transform: translateY(-3px);
+}
+
+.lightning-active .contact-btn {
+  border-color: rgba(120, 180, 255, 0.5);
+
+  background: linear-gradient(
+    145deg,
+    rgba(20, 20, 20, 0.98),
+    rgba(8, 8, 8, 0.98)
+  );
+
+  box-shadow:
+    0 0 20px rgba(80, 140, 255, 0.3),
+    0 0 45px rgba(120, 80, 255, 0.2),
+    0 0 80px rgba(0, 180, 255, 0.1),
+    inset 0 0 25px rgba(255, 255, 255, 0.03);
+
+  transform: translateY(-3px);
+}
+
+.lightning-active .contact-btn,
+.lightning-active a.contact-btn,
+.lightning-active button.contact-btn {
+  border-color: rgba(120, 180, 255, 0.5);
+
+  background: linear-gradient(
+    145deg,
+    rgba(20, 20, 20, 0.98),
+    rgba(8, 8, 8, 0.98)
+  );
+
+  box-shadow:
+    0 0 20px rgba(80, 140, 255, 0.3),
+    0 0 45px rgba(120, 80, 255, 0.2),
+    0 0 80px rgba(0, 180, 255, 0.1),
+    inset 0 0 25px rgba(255, 255, 255, 0.03);
+
+  transform: translateY(-3px);
+}
+
+/* BOTÓN MÓVIL PARA ACTIVAR/DESACTIVAR RAYO */
+.mobile-lightning-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0.8);
+  color: #78b4ff;
+  border: 2px solid #78b4ff;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.mobile-lightning-btn:hover {
+  background: rgba(0, 0, 0, 1);
+  transform: scale(1.1);
+}
+
+@media (min-width: 768px) {
+  .mobile-lightning-btn {
+    display: none;
+  }
+}

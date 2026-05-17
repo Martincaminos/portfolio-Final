@@ -1,0 +1,178 @@
+﻿<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Portfolio | Martin</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <button id="toggle-lightning" class="mobile-lightning-btn">⚡</button>
+
+    <div class="intro-screen">
+      <h1>CLICK TO ENTER</h1>
+    </div>
+
+    <svg class="lightning-svg"></svg>
+
+    <div class="lightning"></div>
+
+    <!-- HEADER -->
+    <header>
+      <nav class="navbar">
+        <h2 class="logo">Martin</h2>
+
+        <ul class="nav-links">
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#sobre-mi">Sobre mí</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#proyectos">Proyectos</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- MAIN -->
+    <main>
+      <!-- HERO -->
+      <section id="inicio" class="hero reveal">
+        <div class="hero-text">
+          <h1>Hola, soy Martin 👋</h1>
+
+          <h2 class="typing-text">
+            <span id="typing"></span>
+          </h2>
+
+          <p>
+            Estudiante de Desarrollo de Software apasionado por el frontend y
+            las experiencias visuales modernas.
+          </p>
+          <button id="btn-projects">Ver Proyectos</button>
+        </div>
+
+        <a href="cv/martincv.pdf" target="_blank" class="cv-card">
+          <div class="cv-content">
+            <h3>📄 Mi CV</h3>
+
+            <p>Click para ver o descargar mi Curriculum Vitae</p>
+          </div>
+        </a>
+      </section>
+
+      <!-- SOBRE MI -->
+      <section id="sobre-mi" class="about reveal">
+        <h2>Sobre mí</h2>
+
+        <p>
+          Actualmente curso el último año de Desarrollo de Software. Trabajo
+          como QA en el Ministerio de Innovación y Desarrollo dentro de la
+          Unidad de Gestión Digital.
+        </p>
+      </section>
+
+      <!-- SKILLS -->
+      <section id="skills" class="skills reveal">
+        <h2>Skills</h2>
+
+        <div class="skills-container">
+          <div class="skill-card">
+            <h3>HTML</h3>
+
+            <p>Estructura semántica web</p>
+          </div>
+
+          <div class="skill-card">
+            <h3>CSS</h3>
+
+            <p>Diseño responsive y animaciones</p>
+          </div>
+
+          <div class="skill-card">
+            <h3>JavaScript</h3>
+
+            <p>Interactividad y DOM</p>
+          </div>
+
+          <div class="skill-card">
+            <h3>QA Testing</h3>
+
+            <p>Testing y validación funcional</p>
+          </div>
+
+          <div class="skill-card">
+            <h3>Git</h3>
+
+            <p>Control de versiones</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROYECTOS -->
+      <section id="proyectos" class="projects reveal">
+        <h2>Proyectos</h2>
+
+        <div class="projects-container">
+          <article class="project-card">
+            <h3>Portfolio Web</h3>
+
+            <p>Portfolio personal desarrollado con HTML, CSS y JS.</p>
+          </article>
+
+          <article class="project-card">
+            <h3>Calculadora de combustible</h3>
+
+            <p>Proyecto realizado utilizando lógica y pseudocódigo.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- CONTACTO -->
+      <section id="contacto" class="contact reveal">
+        <h2>Contacto</h2>
+
+        <div class="contact-links">
+          <a
+            href="https://github.com/Martincaminos"
+            target="_blank"
+            class="contact-btn"
+          >
+            GitHub
+          </a>
+
+          <a
+            href="https://wa.me/5493425783697"
+            target="_blank"
+            class="contact-btn"
+          >
+            WhatsApp
+          </a>
+
+          <a href="mailto:martincaminos10@gmail.com" class="contact-btn">
+            Email
+          </a>
+
+          <!-- Nuevo botón IG -->
+          <button class="contact-btn" id="btn-ig">Instagram</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+      <p>© 2026 Martin Portfolio</p>
+    </footer>
+
+    <!-- JS -->
+    <script src="javacri.js"></script>
+  </body>
+</html>
